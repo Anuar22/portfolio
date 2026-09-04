@@ -4,9 +4,37 @@
 @tailwind components;
 @tailwind utilities;
 
+html {
+  scroll-behavior: smooth;
+  /* Prevents fixed navbar from overlapping section headers when clicking nav links */
+  scroll-padding-top: 5rem;
+}
+
 body {
   font-family: 'Poppins', sans-serif;
   background-color: #0a0a0c;
   color: #ffffff;
   margin: 0;
+  overflow-x: hidden;
+}
+
+/* Custom text selection to match brand orange */
+::selection {
+  background-color: #FF5700;
+  color: #ffffff;
+}
+
+/* 3D Flip Card Utilities */
+.perspective-1000 {
+  perspective: 1000px;
+}
+.transform-style-3d {
+  transform-style: preserve-3d;
+}
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.rotate-y-180 {
+  transform: rotateY(180deg);
 }
