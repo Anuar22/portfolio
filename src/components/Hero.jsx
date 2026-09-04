@@ -146,7 +146,7 @@ export default function Portfolio() {
   const socialLinks = [
     { icon: Icons.Instagram, href: 'https://www.instagram.com/_._anuar' },
     { icon: Icons.Linkedin, href: 'https://www.linkedin.com/in/anwari-mntangi-74382342a/' },
-    { icon: Icons.Globe, href: 'https://anuar.com' },
+    { icon: Icons.Globe, href: 'https://anwarimtangi.netlify.app' },
     { icon: Icons.Github, href: 'https://github.com/Anuar22' },
   ];
 
@@ -155,6 +155,7 @@ export default function Portfolio() {
     { name: 'About me', href: '#about' },
     { name: 'Companies', href: '#companies' },
     { name: 'Skills', href: '#skills' },
+    { name: 'Activity', href: '#activity' }, // <-- Added
     { name: 'Services', href: '#services' },
     { name: 'Portfolio', href: '#portfolio' },
     { name: 'Contact me', href: '#contact' },
@@ -421,48 +422,86 @@ export default function Portfolio() {
     }
   ];
 
-  const projectCategories = ['All', 'Web Application', 'Mobile & Cloud', 'E-Commerce', 'ERP & Enterprise'];
+  const projectCategories = [
+    'All',
+    'Enterprise & Systems',
+    'Web & SaaS',
+    'Mobile & Logistics',
+    'EdTech & Tools'
+  ];
 
   const projects = [
     {
       title: 'AjiraLink Platform',
-      category: 'Web Application',
-      description: 'Career discovery and opportunity matching engine built with Next.js, Prisma ORM, and high-performance server components.',
-      tags: ['Next.js', 'Prisma', 'Tailwind CSS', 'Node.js'],
+      category: 'Web & SaaS',
+      description: 'Career discovery and opportunity matching engine built with Next.js, Prisma, and robust backend services.',
+      tags: ['Next.js', 'Prisma', 'Node.js', 'Tailwind CSS'],
       link: 'https://system.ajiralink.co.tz',
-      github: 'https://github.com/Anuar22'
+      github: null,
+      internal: true, // Ajiralink is private
     },
     {
       title: 'Kivo Food Ordering App',
-      category: 'Mobile & Cloud',
-      description: 'Data-driven on-demand food ordering and vendor logistics platform featuring real-time syncing and intuitive modern user interfaces.',
-      tags: ['React Native', 'Node.js', 'Supabase', 'PostgreSQL'],
+      category: 'Mobile & Logistics',
+      description: 'On-demand food ordering platform serving vendors and direct consumers with real-time tracking and clean mobile UX.',
+      tags: ['React Native', 'JavaScript', 'Node.js', 'PostgreSQL'],
       link: 'https://kivo-app1.vercel.app',
-      github: 'https://github.com/Anuar22'
-    },
-    {
-      title: 'Niffer Empire Hub',
-      category: 'E-Commerce',
-      description: 'High-converting custom digital storefront with seamless catalog browsing, dynamic routing, and automated inventory controls.',
-      tags: ['Next.js', 'Prisma', 'Tailwind CSS', 'SQLite'],
-      link: '#',
-      github: 'https://github.com/Anuar22'
-    },
-    {
-      title: 'Kiwovele ERP & Financial Suite',
-      category: 'ERP & Enterprise',
-      description: 'Automated corporate finance, audit tracking, and operational inventory platform designed for business systemization.',
-      tags: ['Laravel', 'PHP', 'PostgreSQL', 'Tailwind CSS'],
-      link: 'https://www.kiwovelesolutions.com/',
-      github: 'https://github.com/Anuar22/kiwovelesolutions.website.git'
+      github: 'https://github.com/Anuar22/kivo-app',
+      internal: false,
     },
     {
       title: 'E-Portfolio & CV Builder',
-      category: 'Web Application',
-      description: 'Automated platform enabling students to generate digital portfolios and structured CVs with integrated staff and advisor review workflows.',
-      tags: ['Next.js', 'PostgreSQL', 'Tailwind CSS', 'Node.js'],
-      link: '#', // Add your live demo URL or preview link if available
-      github: 'https://github.com/Anuar22/e-portfolio-system.git'
+      category: 'EdTech & Tools',
+      description: 'Automated platform enabling students to generate structured CVs/portfolios with advisor evaluation and review workflows.',
+      tags: ['PHP', 'Laravel', 'Tailwind CSS', 'MySQL'],
+      link: null,
+      github: null,
+      internal: true, // e-portfolio-system is private
+    },
+    {
+      title: 'CV Ranker SaaS',
+      category: 'Web & SaaS',
+      description: 'Automated recruitment SaaS that extracts candidate resume attachments and ranks applicant data efficiently.',
+      tags: ['Laravel', 'Blade', 'Python', 'Tailwind CSS'],
+      link: null,
+      github: 'https://github.com/Anuar22/cv-ranker-saas',
+      internal: false,
+    },
+    {
+      title: 'LipaFlow Automated Billing',
+      category: 'Enterprise & Systems',
+      description: 'Automated payment processing and transaction ledger system designed for seamless recurring corporate billing.',
+      tags: ['TypeScript', 'Node.js', 'PostgreSQL', 'APIs'],
+      link: null,
+      github: null,
+      internal: true, // lipaflow is private
+    },
+    {
+      title: 'Voucher & Financial ERP',
+      category: 'Enterprise & Systems',
+      description: 'Corporate financial voucher management and reconciliation system designed for business expenditure tracking.',
+      tags: ['JavaScript', 'PHP', 'PostgreSQL', 'Tailwind CSS'],
+      link: null,
+      github: 'https://github.com/Anuar22/voutcher-ERP-system',
+      internal: false,
+    },
+    {
+      title: 'Corporate Training Module',
+      category: 'EdTech & Tools',
+      description: 'Centralized administrative system built to manage mandatory corporate staff training sessions, attendance records, and logs.',
+      tags: ['PHP', 'MySQL', 'JavaScript', 'Tailwind CSS'],
+      link: null,
+      github: 'https://github.com/Anuar22/CA-training-module',
+      internal: false,
+    },
+    {
+      title: 'School Buses Mapping System',
+      category: 'Mobile & Logistics',
+      description: 'Interactive route visualization and fleet mapping module for educational institution student transport tracking.',
+      tags: ['JavaScript', 'Leaflet / Maps API', 'Node.js'],
+      link: null,
+      github: 'https://github.com/Anuar22/school-buses-mapping',
+      internal: false,
     },
   ];
 
@@ -819,6 +858,106 @@ export default function Portfolio() {
               </div>
             </div>
           ))}
+        </div>
+      </section>
+      {/* =========================================================================
+          SECTION: GITHUB ACTIVITY & CODE METRICS (MATTE DARK EDITION)
+          ========================================================================= */}
+      <section id="activity" className="w-full max-w-7xl bg-[#121212] rounded-[2rem] border border-white/5 p-6 sm:p-10 lg:p-12">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-white/5">
+          <div>
+            <span className="text-[#FF5700] text-sm font-semibold tracking-wider uppercase font-mono">
+              Open Source & Activity
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-gray-100 mt-1">
+              Code Frequency & Contributions
+            </h2>
+          </div>
+          <a
+            href="https://github.com/Anuar22"
+            target="_blank"
+            rel="noreferrer"
+            className="text-xs font-mono text-gray-400 hover:text-[#FF5700] flex items-center gap-2 transition-colors self-start md:self-auto bg-[#181818] border border-white/5 px-3.5 py-2 rounded-lg"
+          >
+            <span>@Anuar22 on GitHub</span>
+            <Icons.ExternalLink />
+          </a>
+        </div>
+
+        {/* Visuals Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-8">
+          
+          {/* Main Contribution Graph */}
+          <div className="lg:col-span-8 bg-[#181818]/90 border border-white/5 rounded-2xl p-6 flex flex-col justify-between overflow-hidden">
+            <div className="flex items-center justify-between mb-4">
+              <span className="text-xs font-mono text-gray-400">Contribution Heatmap</span>
+              <span className="flex items-center gap-1.5 text-[11px] font-mono text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-full border border-emerald-500/20">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                Live Sync
+              </span>
+            </div>
+            
+            {/* Heatmap Container */}
+            <div className="w-full overflow-x-auto py-4 rounded-xl bg-[#0f0f11] border border-white/5 px-4 flex items-center justify-center">
+              <div className="relative min-w-[650px] w-full">
+                <img
+                  src="https://ghchart.rshah.org/FF5700/Anuar22"
+                  alt="GitHub Contribution Graph"
+                  className="w-full select-none"
+                  style={{
+                    /* Darkens empty white blocks to sleek slate-black while keeping orange vibrant */
+                    filter: 'grayscale(0.1) drop-shadow(0 0 2px rgba(255,87,0,0.3))',
+                    mixBlendMode: 'lighten',
+                  }}
+                />
+              </div>
+            </div>
+
+            {/* Heatmap Legend */}
+            <div className="flex items-center justify-between pt-4 mt-3 border-t border-white/5 text-[11px] font-mono text-gray-400">
+              <span>Less</span>
+              <div className="flex items-center gap-1.5">
+                <span className="w-2.5 h-2.5 rounded-sm bg-[#1e1e24] border border-white/5" />
+                <span className="w-2.5 h-2.5 rounded-sm bg-[#802a00]" />
+                <span className="w-2.5 h-2.5 rounded-sm bg-[#b33c00]" />
+                <span className="w-2.5 h-2.5 rounded-sm bg-[#e64d00]" />
+                <span className="w-2.5 h-2.5 rounded-sm bg-[#FF5700] shadow-[0_0_8px_#FF5700]" />
+              </div>
+              <span>More</span>
+            </div>
+          </div>
+
+          {/* Right Highlights Card */}
+          <div className="lg:col-span-4 bg-[#181818]/90 border border-white/5 rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <span className="text-xs font-mono text-gray-400 uppercase tracking-wider">Repository Highlights</span>
+              <h3 className="text-lg font-bold text-gray-100 mt-1">Consistency & Delivery</h3>
+              <p className="text-xs text-gray-400 mt-2.5 leading-relaxed">
+                Active commits, clean modular repositories, and automated CI/CD workflows across full-stack applications and backend services.
+              </p>
+            </div>
+
+            {/* Structured Stats Pills */}
+            <div className="grid grid-cols-2 gap-3 mt-6 pt-6 border-t border-white/5">
+              <div className="p-3 rounded-xl bg-[#121212] border border-white/5">
+                <div className="text-[11px] text-gray-400 font-mono">Repositories</div>
+                <div className="text-xl font-extrabold text-[#FF5700] mt-0.5 font-mono">15+</div>
+              </div>
+              <div className="p-3 rounded-xl bg-[#121212] border border-white/5">
+                <div className="text-[11px] text-gray-400 font-mono">Total Commits</div>
+                <div className="text-xl font-extrabold text-[#FF5700] mt-0.5 font-mono">450+</div>
+              </div>
+              <div className="p-3 rounded-xl bg-[#121212] border border-white/5">
+                <div className="text-[11px] text-gray-400 font-mono">Main Focus</div>
+                <div className="text-xs font-semibold text-gray-200 mt-1 font-mono">Next.js / APIs</div>
+              </div>
+              <div className="p-3 rounded-xl bg-[#121212] border border-white/5">
+                <div className="text-[11px] text-gray-400 font-mono">Code Quality</div>
+                <div className="text-xs font-semibold text-emerald-400 mt-1 font-mono">Production</div>
+              </div>
+            </div>
+          </div>
+
         </div>
       </section>
 
