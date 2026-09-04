@@ -138,9 +138,9 @@ export default function Portfolio() {
   }, []);
 
   const stats = [
-    { value: '5+', label: 'Experiences' },
+    { value: '10+', label: 'Experiences' },
     { value: '20+', label: 'Project done' },
-    { value: '80+', label: 'Happy Clients' },
+    { value: '20+', label: 'Happy Clients' },
   ];
 
   const socialLinks = [
